@@ -26,6 +26,11 @@ const nextConfig: NextConfig = {
   turbopack: {
     root: path.resolve(dirname),
   },
+  experimental: {
+    // The build cache stores the values of env vars the build reads (RESEND_API_KEY, UPLOADTHING_TOKEN…).
+    // Netlify's secrets scanner finds them there and fails the deploy, and secrets shouldn't sit on disk.
+    turbopackFileSystemCacheForBuild: false,
+  },
 }
 
 const config = withPayload(nextConfig, { devBundleServerPackages: false })
