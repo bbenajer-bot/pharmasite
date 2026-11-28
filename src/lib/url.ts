@@ -4,10 +4,18 @@
  * at build and run time), so links never point at localhost on a deploy.
  */
 export function siteUrl(): string {
-  return (process.env.NEXT_PUBLIC_SITE_URL || process.env.URL || 'http://localhost:3000').replace(
-    /\/+$/,
-    '',
-  )
+  for (const raw of [process.env.NEXT_PUBLIC_SITE_URL, process.env.URL]) {
+    // Tolerate a value pasted into Netlify with quotes or spaces, or without https://.
+    let value = raw?.trim().replace(/^(['"])(.*)\1$/, '$2').trim()
+    if (!value) continue
+    if (!/^https?:\/\//i.test(value)) value = `https://${value}`
+    try {
+      return new URL(value).origin
+    } catch {
+      // Not a web address: try the next one rather than failing the whole build.
+    }
+  }
+  return 'http://localhost:3000'
 }
 
 /** `/shop/x` or an already absolute URL → absolute URL on this site. */
