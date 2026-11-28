@@ -847,6 +847,10 @@ export interface SiteSetting {
       }[]
     | null;
   /**
+   * The web address where patients book a visit (your EHR portal, Doxy.me…). Leave empty to hide the booking buttons.
+   */
+  bookingUrl?: string | null;
+  /**
    * Shown in the footer with a link to verify at IDFPR.
    */
   license: {
@@ -1061,6 +1065,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
         time?: T;
         id?: T;
       };
+  bookingUrl?: T;
   license?:
     | T
     | {

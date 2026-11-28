@@ -12,6 +12,19 @@ export const metadata: Metadata = {
     'Prescription refills and transfers, doctor-reviewed prescription requests, vaccinations, medication reviews, and local delivery.',
 }
 
+/** Site pages through the router; phone numbers and the booking site as plain links. */
+function ServiceLink({ label, href, className }: { label: string; href: string; className: string }) {
+  return href.startsWith('/') ? (
+    <Link href={href} className={className}>
+      {label} <ArrowRight className="size-4" aria-hidden />
+    </Link>
+  ) : (
+    <a href={href} className={className}>
+      {label}
+    </a>
+  )
+}
+
 export default async function ServicesPage() {
   const site = await getSiteSettings()
   const services = getServices(site)
@@ -44,7 +57,7 @@ export default async function ServicesPage() {
       </nav>
 
       <div className="container-page divide-y divide-line">
-        {services.map(({ id, icon: Icon, title, details, points, cta }) => (
+        {services.map(({ id, icon: Icon, title, details, points, cta, secondaryCta }) => (
           <section
             key={id}
             id={id}
@@ -59,16 +72,12 @@ export default async function ServicesPage() {
                 {title}
               </h2>
               <p className="mt-3 leading-relaxed text-ink-soft">{details}</p>
-              {cta &&
-                (cta.href.startsWith('/') ? (
-                  <Link href={cta.href} className="btn btn-primary mt-6">
-                    {cta.label} <ArrowRight className="size-4" aria-hidden />
-                  </Link>
-                ) : (
-                  <a href={cta.href} className="btn btn-primary mt-6">
-                    {cta.label}
-                  </a>
-                ))}
+              {(cta || secondaryCta) && (
+                <div className="mt-6 flex flex-wrap gap-3">
+                  {cta && <ServiceLink {...cta} className="btn btn-primary" />}
+                  {secondaryCta && <ServiceLink {...secondaryCta} className="btn btn-secondary" />}
+                </div>
+              )}
             </div>
             <ul className="space-y-3 self-start rounded-2xl bg-surface p-6">
               {points.map((point) => (

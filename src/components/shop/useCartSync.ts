@@ -17,13 +17,11 @@ export function useCartSync() {
   useEffect(() => {
     let cancelled = false
     const items = cart.snapshot()
-    if (items.length === 0) {
-      setState({ checking: false, notices: [] })
-      return
-    }
-    getLiveProducts(items.map((i) => i.id))
+    // An empty cart has nothing to check; it still resolves asynchronously, like a full one.
+    ;(items.length ? getLiveProducts(items.map((i) => i.id)) : Promise.resolve([]))
       .then((live) => {
         if (cancelled) return
+        if (items.length === 0) return setState({ checking: false, notices: [] })
         const notices: string[] = []
         const next: CartItem[] = []
         for (const item of cart.snapshot()) {

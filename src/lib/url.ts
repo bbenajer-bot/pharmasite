@@ -6,7 +6,10 @@
 export function siteUrl(): string {
   for (const raw of [process.env.NEXT_PUBLIC_SITE_URL, process.env.URL]) {
     // Tolerate a value pasted into Netlify with quotes or spaces, or without https://.
-    let value = raw?.trim().replace(/^(['"])(.*)\1$/, '$2').trim()
+    let value = raw
+      ?.trim()
+      .replace(/^(['"])(.*)\1$/, '$2')
+      .trim()
     if (!value) continue
     if (!/^https?:\/\//i.test(value)) value = `https://${value}`
     try {

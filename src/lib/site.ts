@@ -20,6 +20,8 @@ export type SiteSettingsInput = {
   license: { number: string; pharmacist: string }
   doctor: { name: string; title: string }
   deliveryArea: string
+  /** The client's online booking page (EHR portal, Doxy.me…). Empty: no booking buttons are shown. */
+  bookingUrl: string | null
 }
 
 /** What pages use: the input plus derived display values. */
@@ -67,6 +69,8 @@ export const siteDefaults: SiteSettingsInput = {
 
   // TODO: confirm the real delivery radius and any fee with the client
   deliveryArea: 'within 5 miles of the pharmacy',
+
+  bookingUrl: null,
 }
 
 // Visitors can verify the pharmacy's license at IDFPR (shown in the footer and on About).

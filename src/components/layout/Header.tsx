@@ -11,21 +11,21 @@ import { Logo } from './Logo'
 
 /** Client component: business details come in as props from the (server) layout. */
 export function Header({ site }: { site: { name: string; phone: string; phoneHref: string } }) {
-  const [open, setOpen] = useState(false)
   const pathname = usePathname()
+  // The page the mobile menu was opened on: navigating anywhere else closes it.
+  const [openOn, setOpenOn] = useState<string | null>(null)
+  const open = openOn === pathname
+  const setOpen = (next: boolean) => setOpenOn(next ? pathname : null)
   const { count: cartCount } = useCart()
 
   const menuButton = useRef<HTMLButtonElement>(null)
-
-  // Close the mobile menu whenever the route changes.
-  useEffect(() => setOpen(false), [pathname])
 
   // Escape closes the mobile menu and puts focus back on its button.
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== 'Escape') return
-      setOpen(false)
+      setOpenOn(null)
       menuButton.current?.focus()
     }
     document.addEventListener('keydown', onKey)
@@ -95,7 +95,7 @@ export function Header({ site }: { site: { name: string; phone: string; phoneHre
             aria-expanded={open}
             aria-controls="mobile-menu"
             aria-label={open ? 'Close menu' : 'Open menu'}
-            onClick={() => setOpen((v) => !v)}
+            onClick={() => setOpen(!open)}
           >
             {open ? <X className="size-6" aria-hidden /> : <Menu className="size-6" aria-hidden />}
           </button>

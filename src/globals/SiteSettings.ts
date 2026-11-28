@@ -134,6 +134,24 @@ export const SiteSettings: GlobalConfig = {
                 },
               ],
             },
+            {
+              name: 'bookingUrl',
+              label: 'Online booking link',
+              type: 'text',
+              maxLength: 500,
+              admin: {
+                description:
+                  'The web address where patients book a visit (your EHR portal, Doxy.me…). Leave empty to hide the booking buttons.',
+              },
+              validate: (value: string | null | undefined) => {
+                if (!value?.trim()) return true
+                try {
+                  const url = new URL(value.trim())
+                  if (url.protocol === 'https:' || url.protocol === 'http:') return true
+                } catch {}
+                return 'Enter a full web address, starting with https://'
+              },
+            },
           ],
         },
         {

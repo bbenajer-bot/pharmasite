@@ -59,7 +59,8 @@ Each phase ends with `pnpm build` passing and a quick check in the browser (desk
 - [x] Notification email to doctor with **no health details**, only request # + admin link
 - [x] Auto-delete requests older than 90 days (scheduled function)
 - [x] Refill request form (simpler: name, DOB, phone, Rx number) — same handling
-- [ ] Booking: link to client's existing portal or Doxy.me (decision pending)
+- [x] Booking: "Online booking link" in Site Settings (client pastes their portal or Doxy.me link;
+      "Book a visit" buttons on Services + Contact appear only when it's set)
 
 ## Phase 6 — Legal, accessibility, SEO
 - [x] Privacy Policy, Terms of Use, Accessibility statement (drafts; client's attorney reviews)

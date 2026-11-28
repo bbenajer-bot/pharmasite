@@ -23,6 +23,8 @@ export type Service = {
   details: string
   points: string[]
   cta?: { label: string; href: string }
+  /** Shown next to `cta` on the Services page. */
+  secondaryCta?: { label: string; href: string }
 }
 
 export const getServices = (site: SiteSettings): Service[] => [
@@ -53,6 +55,7 @@ export const getServices = (site: SiteSettings): Service[] => [
       'Not for emergencies: call 911',
     ],
     cta: { label: 'Request a prescription', href: '/prescriptions' },
+    ...(site.bookingUrl && { secondaryCta: { label: 'Book a visit', href: site.bookingUrl } }),
   },
   {
     id: 'vaccinations',
@@ -76,6 +79,7 @@ export const getServices = (site: SiteSettings): Service[] => [
       'Interaction and duplicate check',
       'Tips to make your routine simpler',
     ],
+    ...(site.bookingUrl && { cta: { label: 'Book a review', href: site.bookingUrl } }),
   },
   {
     id: 'delivery',

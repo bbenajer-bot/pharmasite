@@ -80,7 +80,8 @@ export async function Footer() {
       </div>
 
       <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-4 py-6 text-xs text-brand-100/80 md:flex-row md:items-center md:justify-between">
+        {/* Extra bottom space on phones: Netlify's free-plan badge sits over the bottom-right corner. */}
+        <div className="container-page flex flex-col gap-4 pt-6 pb-20 text-xs text-brand-100/80 md:flex-row md:items-center md:justify-between md:pb-6">
           <div className="flex items-start gap-2">
             <ShieldCheck className="size-4 shrink-0 text-mint-500" aria-hidden />
             <p>

@@ -34,6 +34,7 @@ async function readSettings(): Promise<SiteSettingsInput> {
       title: pick(g.doctor?.title, siteDefaults.doctor.title),
     },
     deliveryArea: pick(g.deliveryArea, siteDefaults.deliveryArea),
+    bookingUrl: g.bookingUrl?.trim() || null,
   }
 }
 

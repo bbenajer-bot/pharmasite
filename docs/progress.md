@@ -4,6 +4,37 @@ Newest entry on top. Each session: what got done, what's unfinished, what's next
 
 ---
 
+## 2026-11-28 — Session 15: handover fixes
+
+**Done**
+- Netlify secrets scan failed the deploy: Turbopack's build cache stores env var values (RESEND_API_KEY).
+  `experimental.turbopackFileSystemCacheForBuild: false` in `next.config.ts`; first deploy after the
+  change needs "Clear cache and deploy site".
+- `NEXT_PUBLIC_SITE_URL` pasted with quotes broke the build ("Invalid URL"). `siteUrl()` now strips
+  quotes/spaces, adds https:// if missing, and falls back to Netlify's `URL`.
+- Booking: new **Online booking link** field (Site Settings → Contact & hours, migration
+  `20261128_190908_booking_link`). When set: "Book a visit" (Doctor consultations), "Book a review"
+  (Medication reviews) and a "Book a visit" card on Contact. Empty: nothing shown.
+- Lint: fixed two `react-hooks/set-state-in-effect` errors (Header mobile menu now keyed to the page it
+  was opened on; cart sync resolves empty carts asynchronously). The new native-import lint config
+  passes with 0 problems, but `eslint.config.mjs` itself is blocked by the ecc config-protection hook:
+  copy it in by hand (see below).
+- Footer: extra bottom padding on phones so the Netlify free-plan badge doesn't cover the last links.
+- Prescription email stays link-only by the user's choice (no health details by email); it goes to
+  Shop Settings → Notifications → prescription email (the doctor's address).
+
+**Gotchas**
+- The user's old Netlify site builds from `camilleyeyou/pharmacy-site` (stale, Oct 28). The client's
+  site `enchanting-youtiao-3b1317` builds from `bbenajer-bot/pharmasite`. Push to `origin` only.
+- Resend before a domain is verified only delivers to the Resend account owner's address.
+
+**Still open (client / user)**: real business details in Site Settings (placeholders are live),
+delete QA data (3 products, order #1001, request #1001), payment instructions in Shop Settings,
+Resend domain, custom domain + `NEXT_PUBLIC_SITE_URL` + remove `NEXT_PUBLIC_PREVIEW_MODE`, NPP text,
+Neon password reset, delete the old Netlify site.
+
+---
+
 ## 2026-10-28 — Session 14: live site checks (photos + descriptions on Netlify)
 
 **Done**

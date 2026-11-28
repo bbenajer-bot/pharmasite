@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ArrowRight, CalendarCheck, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowRight, CalendarCheck, CalendarPlus, Mail, MapPin, Phone } from 'lucide-react'
 
 import { PageHeader } from '@/components/layout/PageHeader'
 import { getSiteSettings } from '@/lib/settings'
@@ -57,6 +57,17 @@ export default async function ContactPage() {
               {site.email}
             </a>
           </div>
+
+          {site.bookingUrl && (
+            <div className="rounded-2xl bg-surface p-6">
+              <CalendarPlus className="size-6 text-brand-600" aria-hidden />
+              <h2 className="mt-4 font-semibold">Book a visit</h2>
+              <p className="mt-1 text-sm text-ink-soft">Pick a time that suits you online.</p>
+              <a href={site.bookingUrl} className="btn btn-primary mt-4">
+                Book online
+              </a>
+            </div>
+          )}
 
           <div className="rounded-2xl bg-surface p-6">
             <MapPin className="size-6 text-brand-600" aria-hidden />
