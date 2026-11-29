@@ -14,8 +14,7 @@ Each phase ends with `pnpm build` passing and a quick check in the browser (desk
 - [x] Admin dashboard loads at `/admin` (schema created in local DB, "create first user" screen works)
 - [ ] **You:** create your own admin account at `/admin` (choose your own password)
 - [x] `pnpm build` passes, `pnpm typecheck` passes
-- [ ] Fix `pnpm lint` (template's `eslint.config.mjs` uses FlatCompat, which breaks with
-      eslint-config-next 16; replace with native imports, see progress.md)
+- [x] Fix `pnpm lint` (native `eslint-config-next` imports instead of FlatCompat; passes clean)
 - [x] Initial git commit
 
 ## Phase 2 — Core pages
