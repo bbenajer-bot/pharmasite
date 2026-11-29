@@ -13,7 +13,15 @@ export const metadata: Metadata = {
 }
 
 /** Site pages through the router; phone numbers and the booking site as plain links. */
-function ServiceLink({ label, href, className }: { label: string; href: string; className: string }) {
+function ServiceLink({
+  label,
+  href,
+  className,
+}: {
+  label: string
+  href: string
+  className: string
+}) {
   return href.startsWith('/') ? (
     <Link href={href} className={className}>
       {label} <ArrowRight className="size-4" aria-hidden />
